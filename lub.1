@@ -1,1 +1,92 @@
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
+public class Goods {
+    // Поля класса
+    private String name;           // наименование товара
+    private LocalDate orderDate;   // дата оформления
+    private double price;          // цена товара
+    private int quantity;          // количество единиц товара
+    private String invoiceNumber;  // номер накладной
+    
+    // Конструктор
+    public Goods(String name, LocalDate orderDate, double price, 
+                 int quantity, String invoiceNumber) {
+        this.name = name;
+        this.orderDate = orderDate;
+        this.price = price;
+        this.quantity = quantity;
+        this.invoiceNumber = invoiceNumber;
+    }
+    
+    // Метод изменения цены товара
+    public void changePrice(double newPrice) {
+        if (newPrice >= 0) {
+            this.price = newPrice;
+            System.out.println("Цена товара \"" + name + "\" изменена на " + newPrice);
+        } else {
+            System.out.println("Ошибка: цена не может быть отрицательной");
+        }
+    }
+    
+    // Метод увеличения количества товара
+    public void increaseQuantity(int amount) {
+        if (amount > 0) {
+            this.quantity += amount;
+            System.out.println("Количество товара \"" + name + "\" увеличено на " + amount);
+        } else {
+            System.out.println("Ошибка: количество для увеличения должно быть положительным");
+        }
+    }
+    
+    // Метод уменьшения количества товара
+    public void decreaseQuantity(int amount) {
+        if (amount > 0) {
+            if (this.quantity >= amount) {
+                this.quantity -= amount;
+                System.out.println("Количество товара \"" + name + "\" уменьшено на " + amount);
+            } else {
+                System.out.println("Ошибка: недостаточно товара на складе");
+            }
+        } else {
+            System.out.println("Ошибка: количество для уменьшения должно быть положительным");
+        }
+    }
+    
+    // Метод вычисления стоимости товара (цена * количество)
+    public double calculateTotalCost() {
+        return price * quantity;
+    }
+    
+    // Метод toString() - возвращает стоимость товара в виде строки
+    @Override
+    public String toString() {
+        return String.format("Стоимость товара \"%s\": %.2f руб.", name, calculateTotalCost());
+    }
+    
+    // Дополнительный метод для полной информации о товаре
+    public String getFullInfo() {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy");
+        return String.format(
+            "Товар: %s\n" +
+            "Дата оформления: %s\n" +
+            "Цена за единицу: %.2f руб.\n" +
+            "Количество: %d шт.\n" +
+            "Номер накладной: %s\n" +
+            "Общая стоимость: %.2f руб.",
+            name, orderDate.format(formatter), price, quantity, invoiceNumber, calculateTotalCost()
+        );
+    }
+    
+    // Геттеры (опционально)
+    public String getName() { return name; }
+    public LocalDate getOrderDate() { return orderDate; }
+    public double getPrice() { return price; }
+    public int getQuantity() { return quantity; }
+    public String getInvoiceNumber() { return invoiceNumber; }
+    
+    // Сеттеры (опционально)
+    public void setName(String name) { this.name = name; }
+    public void setOrderDate(LocalDate orderDate) { this.orderDate = orderDate; }
+    public void setInvoiceNumber(String invoiceNumber) { this.invoiceNumber = invoiceNumber; }
+}
